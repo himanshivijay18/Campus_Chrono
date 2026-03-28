@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>CampusChrono | Sign Up</title>
+<link rel="stylesheet" th:href="@{/css/student-signup.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="nav-left">
+        <span class="logo-icon">🎓</span>
+        <span class="logo">CampusChrono</span>
+    </div>
+
+    <div class="nav-center">
+        <a th:href="@{/}" class="nav-link">Explore</a>
+        <a th:href="@{/#about}" class="nav-link">How it Works</a>
+    </div>
+
+    <div class="nav-right">
+        <a th:href="@{/inStudent}" class="btn-outline">Sign In</a>
+        <a th:href="@{/upStudent}" class="btn-primary">Sign Up</a>
+    </div>
+</nav>
+
+<div class="page-center">
+
+    <div class="card">
+
+        <div class="card-header">
+            <h2>Create Student Account</h2>
+        </div>
+
+        <form th:action="@{/createstu}" method="post">
+
+            <div class="form-body">
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Roll Number</label>
+                        <input type="text" name="rollNo" placeholder="25MCAA01" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" name="password" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Programme</label>
+                        <select name="department" required>
+                            <option disabled selected>Select Programme</option>
+                            <option>BCA</option>
+                            <option>BBA</option>
+                            <option>BTECH</option>
+                            <option>MCA</option>
+                            <option>MBA</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label>Interests</label>
+
+                    <div class="interests">
+                        <label><input type="checkbox" name="interests" value="Coding"> Coding</label>
+                        <label><input type="checkbox" name="interests" value="Music"> Music</label>
+                        <label><input type="checkbox" name="interests" value="Sports"> Sports</label>
+                        <label><input type="checkbox" name="interests" value="Art"> Art</label>
+                        <label><input type="checkbox" name="interests" value="Dance"> Dance</label>
+                        <label><input type="checkbox" name="interests" value="Theater"> Theater</label>
+                        <label><input type="checkbox" name="interests" value="NCC"> NCC</label>
+                        <label><input type="checkbox" name="interests" value="NSS"> NSS</label>
+                    </div>
+                </div>
+
+                <div class="switch-buttons">
+                    <a th:href="@{/upStudent}">
+                        <button type="button" class="btn-active full">Student</button>
+                    </a>
+
+                    <a th:href="@{/upSociety}">
+                        <button type="button" class="btn-outline-blue full">Society</button>
+                    </a>
+                </div>
+
+                <button type="submit" class="submit-btn">Create Account</button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <div>
+            <h2>🎓 CampusChrono</h2>
+            <p>Empowering students with AI-driven event discovery.</p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a th:href="@{/}">Browse Events</a>
+        </div>
+
+        <div>
+            <h3>Support</h3>
+            <a href="#">Help Center</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 CampusChrono. All rights reserved.
+    </div>
+</footer>
+
+</body>
+</html>

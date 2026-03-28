@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Society Profile</title>
+
+<link rel="stylesheet" th:href="@{/css/society-profile.css}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-left">
+        <span class="logo">🎓 CampusChrono</span>
+    </div>
+
+    <div class="nav-center">
+        <a href="/">Explore</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/society/events">Events</a>
+    </div>
+
+    <div class="nav-right">
+        <span class="user-name" th:text="${society.name}"></span>
+
+        <a href="/index" class="btn-primary">Log Out</a>
+    </div>
+</nav>
+
+<!-- PROFILE -->
+<div class="container">
+
+<form th:action="@{/updateSocietyProfile}" th:object="${society}" method="post">
+
+    <input type="hidden" th:field="*{id}" />
+
+    <div class="profile-header">
+        <h2 th:text="${society.name}">Society Name</h2>
+    </div>
+
+    <div class="info-grid">
+
+        <div class="info-box">
+            <div class="label">Coordinator</div>
+            <div class="value">
+                <span class="view" th:text="${society.coordinatorName} ?: '—'"></span>
+                <input class="edit" type="text" th:field="*{coordinatorName}">
+            </div>
+        </div>
+
+        <div class="info-box">
+            <div class="label">President</div>
+            <div class="value">
+                <span class="view" th:text="${society.presidentName} ?: '—'"></span>
+                <input class="edit" type="text" th:field="*{presidentName}">
+            </div>
+        </div>
+
+        <div class="info-box">
+            <div class="label">President Class</div>
+            <div class="value">
+                <span class="view" th:text="${society.presidentClass} ?: '—'"></span>
+                <input class="edit" type="text" th:field="*{presidentClass}">
+            </div>
+        </div>
+
+        <div class="info-box">
+            <div class="label">Vice President</div>
+            <div class="value">
+                <span class="view" th:text="${society.vicePresidentName} ?: '—'"></span>
+                <input class="edit" type="text" th:field="*{vicePresidentName}">
+            </div>
+        </div>
+
+        <div class="info-box">
+            <div class="label">Vice President Class</div>
+            <div class="value">
+                <span class="view" th:text="${society.vicePresidentClass} ?: '—'"></span>
+                <input class="edit" type="text" th:field="*{vicePresidentClass}">
+            </div>
+        </div>
+
+        <div class="info-box full-width">
+            <div class="label">Email</div>
+            <div class="value">
+                <span class="view" th:text="${society.email} ?: '—'"></span>
+                <input class="edit" type="email" th:field="*{email}">
+            </div>
+        </div>
+
+    </div>
+
+    <div class="actions">
+        <button type="button" id="editBtn" class="btn btn-primary" onclick="enableEdit()">Edit Profile</button>
+        <button type="submit" id="saveBtn" class="btn btn-primary hidden">Save</button>
+        <a th:href="@{/Society}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+
+</form>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div>
+            <h2>🎓 CampusChrono</h2>
+            <p>Empowering students with AI-driven event discovery.</p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a th:href="@{/}">Browse Events</a>
+        </div>
+
+        <div>
+            <h3>Support</h3>
+            <a href="#">Help Center</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 CampusChrono. All rights reserved.
+    </div>
+
+</footer>
+
+<script>
+function enableEdit(){
+    document.querySelectorAll('.view').forEach(e => e.style.display = 'none');
+    document.querySelectorAll('.edit').forEach(e => e.style.display = 'block');
+    document.getElementById('editBtn').style.display = 'none';
+    document.getElementById('saveBtn').style.display = 'inline-block';
+}
+</script>
+
+</body>
+</html>

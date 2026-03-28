@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8" />
+<title>CampusChrono Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<link rel="stylesheet" th:href="@{/css/Student.css}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-left">
+        <span class="icon">🎓</span>
+        <span class="logo">CampusChrono</span>
+    </div>
+
+    <div class="nav-center">
+        <a th:href="@{/}" class="nav-link">Explore</a>
+        <a th:href="@{/#about}" class="nav-link">How it Works</a>
+        <a th:href="@{/Students}" class="nav-link">Dashboard</a>
+    </div>
+
+    <div class="nav-right">
+        <a th:href="@{/upStudent}" class="logout-btn">Log Out</a>
+    </div>
+</nav>
+
+<!-- WELCOME -->
+<div class="welcome-card">
+    <h2>
+        Welcome back, <span class="username" th:text="${student.name}"></span>
+    </h2>
+
+    <div class="interest-tags">
+        <span th:if="${student.interest != null}"
+              th:each="interest : ${#strings.arraySplit(student.interest, ',')}"
+              class="tag"
+              th:text="'#' + ${#strings.trim(interest)}"></span>
+    </div>
+</div>
+
+<!-- ACTIVITIES -->
+<section class="activity-section">
+
+    <div class="section-header">
+        <div class="title">
+            <div class="icon-box">≡</div>
+            <h2>All Campus Activities</h2>
+        </div>
+
+        <form action="/Students" method="get" class="search-box">
+            <input type="text" name="activityKeyword" placeholder="Search activities...">
+            <button type="submit">Search</button>
+
+            <a href="/Students">
+                <button type="button" class="clear-btn">Clear</button>
+            </a>
+        </form>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Activity</th>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Venue</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="a : ${activities}">
+                    <td class="bold" th:text="${a.name}"></td>
+                    <td th:text="${a.description}"></td>
+                    <td><span class="badge" th:text="${a.category}"></span></td>
+                    <td th:text="${a.date}"></td>
+                    <td th:text="${a.venue}"></td>
+                    <td th:text="${a.status}"></td>
+                    <td>
+                        <a th:href="@{${a.registrationLink}}" target="_blank" class="register-link">
+                            Register
+                        </a>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(activities)}">
+                    <td colspan="7" class="empty">No activities available</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- AI RECOMMENDATION SECTION -->
+<section class="ai-section">
+
+    <div class="section-header">
+        <div class="title">
+            <div class="icon-box">⭐</div>
+            <h2>AI Recommended Activities</h2>
+        </div>
+    </div>
+
+    <div class="table-container ai-table">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Activity Name</th>
+                    <th>Date</th>
+                    <th>Venue</th>
+                    <th>Reason</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="rec : ${recommendations}">
+                    <td class="bold" th:text="${rec.name}"></td>
+                    <td th:text="${rec.date}"></td>
+                    <td th:text="${rec.venue}"></td>
+                    <td class="reason" th:text="${rec.reason}"></td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(recommendations)}">
+                    <td colspan="4" class="empty">No recommendations available</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-container">
+        <div>
+            <h2>🎓 CampusChrono</h2>
+            <p>Empowering students with AI-driven event discovery.</p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a th:href="@{/}">Browse Events</a>
+        </div>
+
+        <div>
+            <h3>Support</h3>
+            <a href="#">Help Center</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 CampusChrono. All rights reserved.
+    </div>
+</footer>
+
+</body>
+</html>

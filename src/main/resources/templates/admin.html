@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>CampusChrono | Sign In</title>
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <!-- Left -->
+    <div class="nav-left">
+        <span class="logo-icon">🎓</span>
+        <span class="logo-text">CampusChrono</span>
+    </div>
+
+    <!-- Center -->
+    <div class="nav-center">
+        <a th:href="@{/}" class="nav-link">Explore</a>
+        <a th:href="@{/#about}" class="nav-link">How it Works</a>
+    </div>
+
+    <!-- Right -->
+    <div class="nav-right">
+        <a th:href="@{/inStudent}" class="btn-outline">Sign In</a>
+        <a th:href="@{/upStudent}" class="btn-primary">Sign Up</a>
+    </div>
+
+</nav>
+
+<!-- PAGE CENTER -->
+<div class="container">
+
+    <div class="card">
+
+        <!-- HEADER -->
+        <div class="card-header">
+            <h2>Welcome Back</h2>
+            <p>Join the campus movement with CampusChrono</p>
+        </div>
+
+        <!-- FORM -->
+        <div class="card-body">
+
+            <form th:action="@{/adminLogin}" method="post">
+
+                <label>Admin Username</label>
+                <input type="text" name="username" required>
+
+                <label>Password</label>
+                <input type="password" name="password" required>
+
+                <p class="role-title">I am a...</p>
+
+                <!-- ROLE BUTTONS -->
+                <div class="role-buttons">
+                    <a th:href="@{/inStudent}" class="role-btn">Student</a>
+                    <a th:href="@{/inSociety}" class="role-btn">Society</a>
+                    <button type="button" class="role-btn active">Admin</button>
+                </div>
+
+                <!-- LOGIN BUTTON -->
+                <button type="submit" class="login-btn">Log In</button>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-container">
+
+        <div>
+            <h2>🎓 CampusChrono</h2>
+            <p>Empowering students with AI-driven event discovery.</p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a th:href="@{/}">Browse Events</a>
+        </div>
+
+        <div>
+            <h3>Support</h3>
+            <a href="#">Help Center</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 CampusChrono. All rights reserved.
+    </div>
+</footer>
+
+</body>
+</html>

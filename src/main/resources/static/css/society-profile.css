@@ -1,0 +1,171 @@
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#f8fafc;
+}
+
+/* NAVBAR */
+.navbar{
+    position:sticky;
+    top:0;
+    height:72px;
+    padding:0 50px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:linear-gradient(90deg,#0f172a,#1e40af);
+}
+
+.nav-center{
+    display:flex;
+    gap:40px;
+}
+
+.navbar a{
+    text-decoration:none;
+    color:#dbeafe;
+}
+
+.nav-right{
+    display:flex;
+    gap:16px;
+    align-items:center;
+}
+
+.user-name{
+    padding:9px 20px;
+    border:1px solid #93c5fd;
+    border-radius:8px;
+    color:#fff;
+}
+
+.btn-primary{
+    padding:9px 20px;
+    background:#3b82f6;
+    border-radius:8px;
+    color:white;
+    text-decoration:none;
+}
+
+/* CONTAINER */
+.container{
+    max-width:900px;
+    margin:40px auto;
+    background:white;
+    border-radius:16px;
+    padding:32px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* HEADER */
+.profile-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:28px;
+}
+
+.profile-header h2{
+    margin:0;
+    color:#1e3a8a;
+}
+
+/* GRID */
+.info-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.info-box{
+    background:#f1f5ff;
+    border:1px solid #dbeafe;
+    border-radius:12px;
+    padding:16px;
+}
+
+.full-width{
+    grid-column:span 2;
+}
+
+/* TEXT */
+.label{
+    font-size:12px;
+    color:#64748b;
+    margin-bottom:6px;
+}
+
+.value{
+    font-size:15px;
+    font-weight:600;
+    color:#0f172a;
+}
+
+/* INPUT */
+.value input{
+    width:100%;
+    border:none;
+    background:transparent;
+    font-size:15px;
+    font-weight:600;
+    color:#0f172a;
+    outline:none;
+}
+
+/* HIDE EDIT MODE */
+.edit{
+    display:none;
+}
+
+/* BUTTONS */
+.actions{
+    margin-top:32px;
+    display:flex;
+    gap:16px;
+}
+
+.btn{
+    padding:10px 18px;
+    border-radius:10px;
+    font-weight:600;
+    cursor:pointer;
+    text-decoration:none;
+    border:none;
+}
+
+.btn-secondary{
+    background:#e5e7eb;
+    color:#1f2933;
+}
+
+.hidden{
+    display:none;
+}
+
+/* FOOTER */
+.footer{
+    background:#1e3a8a;
+    padding:40px 20px;
+    color:white;
+}
+
+.footer-container{
+    max-width:1100px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:30px;
+}
+
+.footer-container a{
+    color:#e0e7ff;
+    text-decoration:none;
+}
+
+.footer-bottom{
+    text-align:center;
+    margin-top:30px;
+    font-size:13px;
+    color:#c7d2fe;
+}

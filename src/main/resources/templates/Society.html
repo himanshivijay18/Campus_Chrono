@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Campus Events</title>
+
+<link rel="stylesheet" th:href="@{/css/Society.css}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-left">
+        <span class="logo">🎓 CampusChrono</span>
+    </div>
+
+    <div class="nav-center">
+        <a href="/">Explore</a>
+        <a href="/#about">How it Works</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+
+    <div class="nav-right">
+        <span class="user-name" th:text="${society.name}"></span>
+
+        <a href="/" class="btn-primary">Log Out</a>
+    </div>
+</nav>
+
+<!-- SOCIETY BAR -->
+<div class="society-bar">
+    <div>
+        <div class="society-label">Society</div>
+        <div class="society-name" th:text="${society.name}"></div>
+        <div class="society-desc">Cultural | Events | Workshops</div>
+    </div>
+
+    <a href="/profileSociety" class="btn">View Profile</a>
+</div>
+
+<div class="container">
+
+<!-- TITLE -->
+<div class="header-row">
+    <h3>Your Events</h3>
+    <button onclick="openPopup()" class="btn">+ Add Event</button>
+</div>
+
+<!-- TABLE -->
+<table class="event-table">
+
+<thead>
+<tr>
+  <th>EVENT</th>
+  <th>DATE</th>
+  <th>VENUE</th>
+  <th>TIME</th>
+  <th>DESCRIPTION</th>
+  <th>CATEGORY</th>
+  <th>STATUS</th>
+  <th>REGISTRATION</th>
+</tr>
+</thead>
+
+<tbody>
+<tr th:each="activity : ${activities}" class="event-row">
+
+    <td class="bold" th:text="${activity.name}"></td>
+    <td th:text="${activity.date}"></td>
+    <td th:text="${activity.venue}"></td>
+    <td th:text="${activity.time}"></td>
+    <td class="desc" th:text="${activity.description}"></td>
+
+    <td>
+        <span class="tag-blue" th:text="${activity.category}"></span>
+    </td>
+
+    <td>
+        <span class="tag-green" th:text="${activity.status}"></span>
+    </td>
+
+    <td>
+        <a th:if="${activity.registrationLink != null and activity.registrationLink != ''}" 
+           th:href="${activity.registrationLink}" target="_blank"
+           class="register-link">Register</a>
+
+        <span th:if="${activity.registrationLink == null or activity.registrationLink == ''}"
+              class="muted">—</span>
+    </td>
+
+</tr>
+
+<tr th:if="${#lists.isEmpty(activities)}">
+    <td colspan="8" class="empty">No events created yet</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<!-- POPUP -->
+<div id="eventPopup" class="popup">
+
+<div class="popup-card">
+
+<div class="popup-header">
+<h3>Add Event</h3>
+<span onclick="closePopup()" class="close">✖</span>
+</div>
+
+<form action="/createActivity" method="post" class="popup-form">
+
+<input type="text" name="name" placeholder="Event Name" required>
+<input type="date" name="date" required>
+<input type="text" name="venue" placeholder="Venue" required>
+<input type="text" name="time" placeholder="Time" required>
+
+<textarea name="description" placeholder="Description"></textarea>
+
+<input type="text" name="category" th:value="${society.name}" readonly class="readonly">
+
+<select name="status">
+<option value="Upcoming">Upcoming</option>
+<option value="Finished">Finished</option>
+</select>
+
+<input type="text" name="registrationLink" placeholder="Registration Link">
+
+<button type="submit">Create Event</button>
+
+</form>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+<div class="footer-container">
+
+<div>
+<h2>🎓 CampusChrono</h2>
+<p>Empowering students with AI-driven event discovery.</p>
+</div>
+
+<div>
+<h3>Quick Links</h3>
+<a th:href="@{/}">Browse Events</a>
+</div>
+
+<div>
+<h3>Support</h3>
+<a href="#">Help Center</a>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+© 2026 CampusChrono. All rights reserved.
+</div>
+
+</footer>
+
+<script>
+function openPopup(){
+    document.getElementById("eventPopup").style.display="flex";
+}
+function closePopup(){
+    document.getElementById("eventPopup").style.display="none";
+}
+</script>
+
+</body>
+</html>

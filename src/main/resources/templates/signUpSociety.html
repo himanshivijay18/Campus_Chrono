@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>CampusChrono | Society Sign Up</title>
+
+<link rel="stylesheet" th:href="@{/css/signUpSociety.css}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="nav-left">
+        <span class="logo">🎓</span>
+        <span class="brand">CampusChrono</span>
+    </div>
+
+    <div class="nav-center">
+        <a th:href="@{/}" class="nav-link">Explore</a>
+        <a th:href="@{/#about}" class="nav-link">How it Works</a>
+    </div>
+
+    <div class="nav-right">
+        <a th:href="@{/inStudent}" class="btn-outline">Sign In</a>
+        <a th:href="@{/upStudent}" class="btn-primary">Sign Up</a>
+    </div>
+
+</nav>
+
+<!-- PAGE CENTER -->
+<div class="page-center">
+
+    <!-- CARD -->
+    <div class="card">
+
+        <div class="card-header">
+            <h2>Create Society Account</h2>
+        </div>
+
+        <form th:action="@{/createsociety}" method="post" th:object="${society}">
+
+            <div class="form-body">
+
+                <div>
+                    <label>Society Name</label>
+                    <input type="text" name="name" required>
+                </div>
+
+                <div>
+                    <label>Email</label>
+                    <input type="email" name="email" required>
+                </div>
+
+                <div>
+                    <label>Password</label>
+                    <input type="password" name="password" required>
+                </div>
+
+                <!-- SWITCH BUTTONS -->
+                <div class="switch-buttons">
+
+                    <a th:href="@{/upStudent}">
+                        <button type="button" class="btn-outline full">Student</button>
+                    </a>
+
+                    <a th:href="@{/upSociety}">
+                        <button type="button" class="btn-active full">Society</button>
+                    </a>
+
+                </div>
+
+                <button type="submit" class="submit-btn">Create Account</button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div>
+            <h2>🎓 CampusChrono</h2>
+            <p>Empowering students with AI-driven event discovery.</p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a th:href="@{/}">Browse Events</a>
+        </div>
+
+        <div>
+            <h3>Support</h3>
+            <a href="#">Help Center</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 CampusChrono. All rights reserved.
+    </div>
+
+</footer>
+
+</body>
+</html>

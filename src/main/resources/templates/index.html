@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CampusChrono</title>
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="nav-left">
+        <span class="logo-icon">🎓</span>
+        <span class="logo-text">CampusChrono</span>
+    </div>
+
+    <div class="nav-center">
+        <a th:href="@{/}" class="nav-link">Explore</a>
+        <a th:href="@{/#about}" class="nav-link">How it Works</a>
+    </div>
+
+    <div class="nav-right">
+        <a th:href="@{/inStudent}" class="btn-outline">Sign In</a>
+        <a th:href="@{/upStudent}" class="btn-primary">Sign Up</a>
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+<section class="hero" th:style="'background-image:url(' + @{/images/four.jpg} + ')'">
+
+    <div class="hero-content">
+
+        <span class="hero-badge">AI-POWERED EVENT DISCOVERY</span>
+
+        <h1>Experience Campus<br>Like Never Before.</h1>
+
+        <p>
+            CampusChrono connects students with their perfect activities using
+            intelligent AI matching. Stay in the loop, always.
+        </p>
+
+        <a th:href="@{/#about}" class="hero-btn">About CampusChrono</a>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+<section id="about" class="features">
+
+    <h2>More About CampusChrono</h2>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">✨</div>
+            <h3>AI Matching</h3>
+            <p>Our AI engine learns your interests and brings the best events directly to your dashboard.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Society Dashboard</h3>
+            <p>Societies can manage, promote, and track attendance for their events.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📅</div>
+            <h3>Never Miss Out</h3>
+            <p>Sync events to your calendar and get reminders.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+            <h2>🎓 CampusChrono</h2>
+            <p>Empowering students with AI-driven event discovery.</p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a th:href="@{/}">Browse Events</a>
+        </div>
+
+        <div>
+            <h3>Support</h3>
+            <a href="#">Help Center</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 CampusChrono. All rights reserved.
+    </div>
+
+</footer>
+
+</body>
+</html>

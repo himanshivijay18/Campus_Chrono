@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Society Hub Admin Dashboard</title>
+
+<link rel="stylesheet" href="/css/adminDashboard.css">
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div class="logo">
+<div class="logo-box">🎓</div>
+
+<div>
+<div class="logo-text">Society Hub</div>
+<div class="subtext">Admin Dashboard</div>
+</div>
+</div>
+
+<div>
+<span>Admin</span>
+<span class="admin-pill">Admin</span>
+</div>
+
+</div>
+
+<div class="container">
+
+<div class="summary-cards">
+
+<div class="card card1">
+Total Students
+<h2 th:text="${totalStudent}">0</h2>
+</div>
+
+<div class="card card2">
+Total Societies
+<h2 th:text="${totalSociety}">0</h2>
+</div>
+
+<div class="card card3">
+Total Activities
+<h2 th:text="${totalActivity}">0</h2>
+</div>
+
+</div>
+
+
+<!-- ACTIVITIES -->
+
+<div class="section">
+
+<h2>Activities</h2>
+
+<form action="/adminDash" method="get" class="search-form">
+<input type="text" name="activityKeyword" class="search-box" placeholder="Search Activities...">
+<button type="submit" class="search-btn">Search</button>
+<a href="/adminDash"><button type="button" class="clear-btn">Clear</button></a>
+</form>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+<tr>
+<th>Name</th>
+<th>Date</th>
+<th>Venue</th>
+<th>Time</th>
+<th>Description</th>
+<th>Category</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr th:each="activity : ${activities}">
+<td th:text="${activity.name}"></td>
+<td th:text="${activity.date}"></td>
+<td th:text="${activity.venue}"></td>
+<td th:text="${activity.time}"></td>
+<td th:text="${activity.description}"></td>
+
+<td>
+<span class="badge category" th:text="${activity.category}"></span>
+</td>
+
+<td>
+<span class="badge status" th:text="${activity.status}"></span>
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+
+<!-- STUDENTS -->
+
+<div class="section">
+
+<h2>Students</h2>
+
+<form action="/adminDash" method="get" class="search-form">
+<input type="text" name="studentKeyword" class="search-box" placeholder="Search Students...">
+<button type="submit" class="search-btn">Search</button>
+<a href="/adminDash"><button type="button" class="clear-btn">Clear</button></a>
+</form>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+<tr>
+<th>Roll No</th>
+<th>Name</th>
+<th>Department</th>
+<th>Interest</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr th:each="student : ${students}">
+<td th:text="${student.rollNo}"></td>
+<td th:text="${student.name}"></td>
+<td th:text="${student.department}"></td>
+<td th:text="${student.interest}"></td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+
+<!-- SOCIETIES -->
+
+<div class="section">
+
+<h2>Societies</h2>
+
+<form action="/adminDash" method="get" class="search-form">
+<input type="text" name="societyKeyword" class="search-box" placeholder="Search Societies...">
+<button type="submit" class="search-btn">Search</button>
+<a href="/adminDash"><button type="button" class="clear-btn">Clear</button></a>
+</form>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Coordinator</th>
+<th>President</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr th:each="society : ${societies}">
+<td th:text="${society.name}"></td>
+<td th:text="${society.email}"></td>
+<td th:text="${society.coordinatorName}"></td>
+<td th:text="${society.presidentName + ' (' + society.presidentClass + ')'}"></td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

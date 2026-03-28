@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>CampusChrono | Society Sign In</title>
+    <link rel="stylesheet" href="/css/signInSociety.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="nav-left">
+        <span class="logo-icon">🎓</span>
+        <span class="logo-text">CampusChrono</span>
+    </div>
+
+    <div class="nav-center">
+        <a th:href="@{/}" class="nav-link">Explore</a>
+        <a th:href="@{/#about}" class="nav-link">How it Works</a>
+    </div>
+
+    <div class="nav-right">
+        <a th:href="@{/inStudent}" class="btn-outline">Student Sign In</a>
+        <a th:href="@{/upStudent}" class="btn-primary">Sign Up</a>
+    </div>
+
+</nav>
+
+<!-- CENTER -->
+<div class="center-wrapper">
+
+    <div class="login-card">
+
+        <!-- HEADER -->
+        <div class="card-header">
+            <h2>Welcome Back</h2>
+            <p>Join the campus movement with CampusChrono</p>
+        </div>
+
+        <!-- FORM -->
+        <div class="card-body">
+            <form th:action="@{/SocietyIn}" method="post">
+
+                <!-- 🔥 Error Box -->
+                <div th:if="${error}" class="error-box">
+                    <span th:text="${error}"></span><br>
+                    <a th:href="@{/upSociety}" class="signup-link">Create an account</a>
+                </div>
+
+                <label>Society Name</label>
+                <input type="text" name="name" placeholder="Society Name" required>
+
+                <label>Password</label>
+                <input type="password" name="password" placeholder="•••••••" required>
+
+                <p class="role-title">I am a...</p>
+
+                <div class="role-buttons">
+                    <a th:href="@{/inStudent}" class="role-btn">Student</a>
+                    <button type="button" class="role-btn active">Society</button>
+                    <a th:href="@{/inAdmin}" class="role-btn">Admin</a>
+                </div>
+
+                <button type="submit" class="login-btn">Log In</button>
+
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-about">
+            <h2>🎓 CampusChrono</h2>
+            <p>
+                Empowering students to stay connected with campus life through
+                personalized, AI-driven event recommendations.
+            </p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a th:href="@{/browseEvents}">Browse Events</a>
+            <a th:href="@{/societies}">Societies</a>
+            <a th:href="@{/aboutAI}">About AI</a>
+        </div>
+
+        <div>
+            <h3>Support</h3>
+            <a th:href="@{/helpCenter}">Help Center</a>
+            <a th:href="@{/privacyPolicy}">Privacy Policy</a>
+            <a th:href="@{/terms}">Terms</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 CampusChrono. All rights reserved.
+    </div>
+
+</footer>
+
+</body>
+</html>
